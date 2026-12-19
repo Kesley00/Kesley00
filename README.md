@@ -1,29 +1,49 @@
-# Kesley Damascena
+![Kesley Damascena · SOC e Blue Team](https://raw.githubusercontent.com/Kesley00/Kesley00/main/radar.svg)
 
-**Cibersegurança · SOC e Blue Team**  
-São Paulo, Brasil · [LinkedIn](https://www.linkedin.com/in/kesley-damascena/) · [English](#english)
+**São Paulo, Brasil** · [LinkedIn](https://www.linkedin.com/in/kesley-damascena/) · [Projetos](#projetos) · [English](#english)
 
-Busco estágio em **Segurança da Informação**. Quero investigar alertas em um SOC e me especializar em **resposta a incidentes em nuvem**. No suporte de TI na Zurich e na DXC Technology, trabalhei com preparação de equipamentos, Active Directory e controle de ativos.
+Busco estágio em **Segurança da Informação**. Quero investigar alertas em um SOC e me especializar em **resposta a incidentes em nuvem**. No suporte de TI na Zurich e na DXC Technology, trabalhei com Active Directory, preparação de equipamentos e controle de ativos.
+
+### Ferramentas e estudos
+
+![Python, Linux, Bash e GitHub](https://skillicons.dev/icons?i=python,linux,bash,github&theme=dark)
+
+**Python** para analisar eventos · **Linux e Bash** para praticar no terminal · **GitHub** para documentar investigações
+
+## 🔎 Qual alerta você investigaria primeiro?
+
+Dois eventos do meu laboratório de triagem chegaram à fila do SOC.
+
+| Alerta | Arquivos alterados | Contexto |
+| :--- | ---: | :--- |
+| A | 45 | Backup autorizado |
+| B | 62 | Uma nota suspeita apareceu junto com as alterações |
+
+<details>
+<summary><strong>Ver minha decisão e conferir as evidências</strong></summary>
+
+Eu investigaria **B** primeiro. A nota suspeita muda a prioridade. A contagem de arquivos, sozinha, não permite concluir que houve um incidente. Eu verificaria qual processo alterou os arquivos e qual conta o executou.
+
+[Conferir a saída do script](https://github.com/Kesley00/triagem-malware-soc/blob/main/resultados.txt) · [Ler o código em Python](https://github.com/Kesley00/triagem-malware-soc/blob/main/triagem.py)
+
+</details>
 
 ## Projetos
 
-### [Triagem de alertas com Python](https://github.com/Kesley00/triagem-malware-soc)
+| Laboratório | O que investiguei |
+| :--- | :--- |
+| 🐍 [Triagem com Python](https://github.com/Kesley00/triagem-malware-soc) | Classifiquei cinco cenários a partir de dez eventos simulados em CSV. |
+| 🔑 [Análise de autenticação](https://github.com/Kesley00/analise-autenticacao-soc) | Comparei 14 registros de login simulados para entender como as falhas se distribuíram entre as contas. |
+| 🛡️ [GuardAI](https://github.com/Kesley00/guardai-dio) | Adaptei o DIO Agent para revisar código e configurações. O relatório liga cada evidência ao impacto, à correção e a um teste de verificação. |
 
-Como distinguir um backup de uma atividade suspeita? Escrevi um script que lê 10 eventos simulados em CSV e classifica cinco cenários. Um backup autorizado alterou 45 arquivos. Em outro cenário, 62 alterações vieram acompanhadas de uma nota suspeita. Essa combinação levou o segundo caso ao topo da fila de investigação.
+<details>
+<summary><strong>🔑 Seis falhas de login em cada cenário. O que mudou?</strong></summary>
 
-[Ver script](https://github.com/Kesley00/triagem-malware-soc/blob/main/triagem.py) · [Conferir resultados](https://github.com/Kesley00/triagem-malware-soc/blob/main/resultados.txt)
+Em um cenário, as seis falhas atingiram uma única conta. No outro, atingiram seis contas em dois minutos e meio. Antes de classificar o alerta, eu compararia as origens das tentativas e procuraria logins bem-sucedidos logo depois das falhas.
 
-### [Análise de autenticação](https://github.com/Kesley00/analise-autenticacao-soc)
+</details>
 
-Comparei 14 registros simulados de login. Dois cenários tiveram seis falhas cada. Em um, todas atingiram a mesma conta. No outro, atingiram seis contas diferentes em dois minutos e meio. Documentei quais evidências buscaria antes de concluir que houve um incidente.
-
-### [GuardAI · Segurança de aplicações](https://github.com/Kesley00/guardai-dio)
-
-Adaptei o DIO Agent para orientar revisões de código e configuração. O relatório relaciona cada evidência ao impacto, à correção proposta e a uma forma de verificar se a mudança resolveu o problema.
-
-## Próximo laboratório
-
-Reproduzir a análise de autenticação em KQL e documentar como investigaria um alerta de identidade no Microsoft Sentinel.
+**Próximo laboratório** · Reproduzir a análise de autenticação em KQL e documentar a investigação de um alerta de identidade no Microsoft Sentinel.
 
 ## English
 
